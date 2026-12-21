@@ -552,7 +552,7 @@ def pagina_acerca():
             'y un modo de falla (degradación del compresor de alta).')
         st.markdown('El proyecto también modeló y evaluó **FD004** (6 condiciones de operación y 2 modos de falla). Ahí la normalización por régimen '
                     'bajó el error de 25.59 a 18.49 ciclos, mejor que los 23.31 del paper. Pero en la evaluación no cumplió el criterio de aviso a tiempo: '
-                    'detecta el 80.6 % de los motores cerca de la falla, frente al 90 % exigido. Por eso, como indica CRISP-DM, la página despliega '
+                    'detecta el 80.6 % de los casos cerca de la falla, frente al 90 % exigido. Por eso, como indica CRISP-DM, la página despliega '
                     'solo FD001 y FD004 vuelve a la fase de modelado.')
 
     st.markdown('#### :material/school: Autor')
