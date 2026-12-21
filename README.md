@@ -3,14 +3,18 @@
 App web en Streamlit de la Fase 6 (despliegue) de mi proyecto CRISP-DM de la electiva de Machine Learning (Universidad del Cauca). Recibe los ciclos registrados de uno o varios motores y estima **cuántos ciclos de vuelo le quedan a cada uno antes de fallar (RUL)**. Si el RUL baja del umbral, levanta la alarma de mantenimiento.
 
 ## Qué hace la app
-1. **Cargar los datos:** se puede usar un archivo de ejemplo o subir un archivo propio. El formato es el de la NASA (26 columnas separadas por espacios) o un CSV con encabezado. También se puede subir el RUL real, para medir el error.
-2. **Predecir:** valida cada motor y normaliza los 14 sensores con los parámetros de la Fase 3. Luego pasa los últimos 30 ciclos por las 3 redes entrenadas y muestra:
-   - la cola de mantenimiento;
-   - una gráfica del RUL de la flota;
-   - si se subió el RUL real, el RMSE, el Score, la detección y las falsas alarmas.
-3. **Mirar un motor ciclo a ciclo:** muestra lo que el servicio habría predicho en cada ciclo, el RUL real si el motor llegó hasta la falla y los sensores que se elijan.
+La página tiene 5 secciones en el menú de la izquierda:
 
-El umbral de alarma se cambia en la barra lateral. Por defecto es 35 ciclos, el valor elegido en validación.
+1. **Inicio:** qué hace la página, los resultados clave y un esquema del motor turbofán con los sensores que más pesan en el modelo.
+2. **Predicción de la flota:** se elige un ejemplo o se sube un archivo propio (formato de la NASA, 26 columnas separadas por espacios, o un CSV con encabezado). La página valida cada motor, normaliza los 14 sensores con los parámetros de la Fase 3, pasa los últimos 30 ciclos por las 3 redes y muestra el semáforo de la flota y la cola de mantenimiento. Cada ejemplo responde una pregunta:
+   - **Prueba oficial** (¿qué tan preciso es?): 100 motores de la NASA con su RUL real.
+   - **Hasta la falla** (¿con cuánta anticipación avisa?): 20 motores que ya fallaron; se repite su historia ciclo a ciclo y se mide cuántos ciclos antes de la falla se habría encendido la alarma.
+   - **Con errores** (¿qué pasa con datos malos?): 3 motores con errores puestos a propósito y 1 sano; se compara el error puesto con lo que detectó la página.
+3. **Análisis de un motor:** lo que el modelo habría predicho en cada ciclo, el RUL real si se conoce y los sensores que se elijan.
+4. **Desempeño del modelo:** RMSE, Score PHM08, matriz de la alarma y gráfica de RUL real frente a predicho.
+5. **Acerca del proyecto:** las fases de CRISP-DM, la red, los datos y el autor.
+
+El umbral de alarma se cambia en el menú y actualiza todo al instante. Por defecto es 35 ciclos, el valor elegido en validación.
 
 ## El modelo
 - Es una réplica de la DCNN de Li, Ding y Sun (2018): 4 convoluciones de 10 filtros de 10 × 1, una de 3 × 1, dropout y una capa densa de 100.
@@ -21,7 +25,10 @@ El umbral de alarma se cambia en la barra lateral. Por defecto es 35 ciclos, el 
 ## Archivos
 | Archivo | Qué es |
 |---|---|
-| `app.py` | La página |
+| `app.py` | La página (5 secciones con menú lateral) |
+| `motor_svg.py` | Esquema del motor turbofán (dibujo propio en SVG) |
+| `logo_unicauca.png` | Logo de la Universidad del Cauca |
+| `.streamlit/config.toml` | Colores de la página y del menú |
 | `rul_servicio.py` | El servicio: lectura, validación, normalización, ventana y red |
 | `modelos/` | Pesos de las 3 redes y parámetros del normalizador |
 | `datos_ejemplo/` | Prueba oficial FD001 con su RUL real, 20 motores de validación seguidos hasta la falla y 4 motores con datos dañados |
