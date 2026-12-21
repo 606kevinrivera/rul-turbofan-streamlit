@@ -3,3 +3,10 @@ primaryColor = "#0268B2"
 backgroundColor = "#FFFFFF"
 secondaryBackgroundColor = "#F2F5FA"
 textColor = "#0B1220"
+
+[theme.sidebar]
+backgroundColor = "#0A1F5C"
+secondaryBackgroundColor = "#16317A"
+textColor = "#FFFFFF"
+primaryColor = "#7FB2E8"
+linkColor = "#BFD6F2"
